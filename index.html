@@ -498,7 +498,7 @@ body{
     <div class="gallery-stage"><img id="galleryImage" src="" alt=""></div>
     <div class="gallery-bottom">
       <button class="gallery-nav" type="button" id="galleryPrev" aria-label="Предыдущая фотография">← Назад</button>
-      <span id="galleryCount">1 / 100</span>
+      <span id="galleryCount">1 / 1</span>
       <button class="gallery-nav" type="button" id="galleryNext" aria-label="Следующая фотография">Вперёд →</button>
     </div>
   </div>
@@ -528,21 +528,22 @@ const galleryClose=document.getElementById('galleryClose');
 const galleryPrev=document.getElementById('galleryPrev');
 const galleryNext=document.getElementById('galleryNext');
 const galleryProjects={
-  Marina:{title:'День рождения Марины · Особняк «Дом Вишневских»',folder:'marina'},
-  valeriaiandrey:{title:'Свадьба Валерии и Андрея · Lotte Hotel Moscow & Loft Hall',folder:'valeriaiandrey'},
-  anastasia:{title:'День рождения Анастасии в итальянском стиле · Загородный отель «Сенешаль»',folder:'anastasia'},
-  zarif:{title:'Свадьба Зарифа и Амины · Петровский Путевой дворец',folder:'zarif'}
+  Marina:{title:'День рождения Марины · Особняк «Дом Вишневских»',folder:'marina',count:24},
+  valeriaiandrey:{title:'Свадьба Валерии и Андрея · Lotte Hotel Moscow & Loft Hall',folder:'valeriaiandrey',count:21},
+  anastasia:{title:'День рождения Анастасии в итальянском стиле · Загородный отель «Сенешаль»',folder:'anastasia',count:14},
+  zarif:{title:'Свадьба Зарифа и Амины · Петровский Путевой дворец',folder:'zarif',count:10}
 };
 let activeGallery=null, activePhoto=1, lastFocusedProject=null;
 function showGalleryPhoto(number){
-  activePhoto=Math.max(1,Math.min(100,number));
-  galleryImage.src=galleryProjects[activeGallery].folder+'/'+activePhoto+'.jpeg';
-  galleryImage.alt=galleryProjects[activeGallery].title+' — фотография '+activePhoto;
-  galleryCount.textContent=activePhoto+' / 100';
+  const gallery=galleryProjects[activeGallery];
+  activePhoto=Math.max(1,Math.min(gallery.count,number));
+  galleryImage.src=gallery.folder+'/'+activePhoto+'.jpeg';
+  galleryImage.alt=gallery.title+' — фотография '+activePhoto;
+  galleryCount.textContent=activePhoto+' / '+gallery.count;
   galleryPrev.disabled=activePhoto===1;
-  galleryNext.disabled=activePhoto===100;
+  galleryNext.disabled=activePhoto===gallery.count;
   galleryPrev.style.opacity=activePhoto===1?'.35':'1';
-  galleryNext.style.opacity=activePhoto===100?'.35':'1';
+  galleryNext.style.opacity=activePhoto===gallery.count?'.35':'1';
 }
 document.querySelectorAll('.project[data-gallery]').forEach(project=>{
   project.addEventListener('click',event=>{
