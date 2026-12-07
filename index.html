@@ -426,7 +426,7 @@ body{
 <a class="skip-link" href="#main-content">Перейти к содержимому</a>
 <main id="top" tabindex="-1">
 <header class="header">
-  <div class="wrap nav">
+  <div class="wrap footer-logo-only">
     <a class="logo" href="#top" aria-label="TOUCH — на главную">TOUCH<small>EVENTS &amp; SERVICES</small></a>
   </div>
 </header>
@@ -476,8 +476,7 @@ body{
         <a class="contact-link" href="https://t.me/marie_apple" target="_blank" rel="noopener noreferrer"><span>Telegram</span><span>↗</span></a>
         <a class="contact-link" href="https://www.instagram.com/mariayablokova" target="_blank" rel="noopener noreferrer"><span>Instagram</span><span>↗</span></a>
         <a class="contact-link" href="https://vk.ru/mariyablokova" target="_blank" rel="noopener noreferrer"><span>ВКонтакте</span><span>↗</span></a>
-        <div class="contact-link contact-link-disabled" aria-label="Прямой контакт MAX не указан"><span>MAX — контакт уточняется</span><span aria-hidden="true">—</span></div>
-        <div class="contact-link contact-link-disabled" aria-label="Телефон агентства не указан"><span>Телефон — номер уточняется</span><span aria-hidden="true">—</span></div>
+        <a class="contact-link" href="tel:+79096992848" aria-label="MAX — 8 909 699-28-48"><span>MAX</span><span>8 909 699-28-48</span></a>
       </div>
     </div>
   </div>
@@ -499,11 +498,6 @@ body{
   </div>
 </div>
 
-<footer class="footer">
-  <div class="wrap footer-logo-only">
-    <a class="logo" href="#top" aria-label="TOUCH — на главную">TOUCH<small>EVENTS &amp; SERVICES</small></a>
-  </div>
-</footer>
 <script>
 document.querySelectorAll('.about-photo,.project img').forEach(img=>img.addEventListener('error',()=>{
   if(img.classList.contains('about-photo')){const fallback=document.createElement('div');fallback.className='about-photo-fallback';fallback.textContent='Фотография основательницы временно недоступна';img.replaceWith(fallback);return;}
