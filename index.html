@@ -416,25 +416,20 @@ body{
 }
 </style>
 
+<style id="header-light">
+/* Шапка без ссылки и фонового фото: логотип на светлом фоне */
+.header{position:static;height:auto;padding:30px 0 10px;background:transparent;border-bottom:0;-webkit-backdrop-filter:none;backdrop-filter:none;color:var(--ink)}
+.header .logo{color:var(--ink)}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Перейти к содержимому</a>
+<main id="top" tabindex="-1">
 <header class="header">
   <div class="wrap nav">
     <a class="logo" href="#top" aria-label="TOUCH — на главную">TOUCH<small>EVENTS &amp; SERVICES</small></a>
-    <nav class="links" aria-label="Основная навигация">
-      <a href="#portfolio">Портфолио</a><a href="#founder">О нас</a>
-    </nav>
-    <button class="menu-toggle" aria-label="Открыть меню" aria-expanded="false">☰</button>
   </div>
-  <nav class="mobile-menu" aria-label="Мобильная навигация">
-    <a href="#portfolio">Портфолио</a><a href="#founder">О нас</a><a href="#contact">Контакты</a>
-  </nav>
 </header>
-<main id="top" tabindex="-1">
-<section class="wrap hero">
-  <div class="hero-photo"><img src="IMG_9554.jpeg" alt="Атмосфера мероприятий TOUCH"><div class="hero-overlay" aria-hidden="true"></div></div>
-</section>
 
 <section class="section portfolio" id="portfolio">
   <div class="wrap">
@@ -510,11 +505,7 @@ body{
   </div>
 </footer>
 <script>
-const toggle=document.querySelector('.menu-toggle'), menu=document.querySelector('.mobile-menu');
-toggle.addEventListener('click',()=>{const open=menu.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));toggle.textContent=open?'×':'☰';});
-menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.textContent='☰';}));
-
-document.querySelectorAll('.hero-photo img,.about-photo,.project img').forEach(img=>img.addEventListener('error',()=>{
+document.querySelectorAll('.about-photo,.project img').forEach(img=>img.addEventListener('error',()=>{
   if(img.classList.contains('about-photo')){const fallback=document.createElement('div');fallback.className='about-photo-fallback';fallback.textContent='Фотография основательницы временно недоступна';img.replaceWith(fallback);return;}
   if(img.closest('.project')){const fallback=document.createElement('div');fallback.className='project-image-fallback';fallback.textContent='Визуальный пример временно недоступен';img.replaceWith(fallback);return;}
   img.style.display='none';
