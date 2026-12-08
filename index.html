@@ -107,7 +107,7 @@ img{max-width:100%}
 .gallery-top{display:flex;justify-content:space-between;align-items:center;gap:16px}
 .gallery-title{font-size:14px;line-height:1.5}
 .gallery-close,.gallery-nav{border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.14);color:#fff;cursor:pointer;border-radius:999px;padding:10px 14px;transition:background .2s,transform .2s}
-.gallery-close:hover,.gallery-nav:hover{background:rgba(255,255,255,.25)}
+.gallery-close:hover:not(:disabled),.gallery-nav:hover:not(:disabled){background:rgba(255,255,255,.25)}
 .gallery-close:active,.gallery-nav:active{transform:scale(.97)}
 .gallery-close:disabled,.gallery-nav:disabled{cursor:not-allowed}
 .gallery-close:focus-visible,.gallery-nav:focus-visible{outline:2px solid #fff;outline-offset:3px}
@@ -126,7 +126,8 @@ img{max-width:100%}
 
 /* ===== Мобильный ===== */
 @media(max-width:640px){
-  .wrap,.header .wrap{width:calc(100% - 36px)}
+  .wrap{width:calc(100% - 36px)}
+  .gallery-close,.gallery-nav{min-height:44px;min-width:44px}
   .section{padding:65px 0}
   .portfolio{padding-top:20px}
   .logo{font-size:24px}
@@ -151,8 +152,8 @@ img{max-width:100%}
 </style>
 </head>
 <body>
-<a class="skip-link" href="#main-content">Перейти к содержимому</a>
-<main id="top" tabindex="-1">
+<a class="skip-link" href="#portfolio">Перейти к содержимому</a>
+<main id="top">
 <header class="header">
   <div class="wrap footer-logo-only">
     <a class="logo" href="#top" aria-label="TOUCH — на главную">TOUCH<small>EVENTS &amp; SERVICES</small></a>
@@ -172,7 +173,7 @@ img{max-width:100%}
   <div class="wrap" style="text-align:center">
     <h2 class="portfolio-heading" style="font-family:'Playfair Display','Times New Roman',serif;font-weight:400;font-size:clamp(28px,3.4vw,44px);letter-spacing:-.01em;margin:0 0 6px">Наши работы</h2>
   </div>
-    <div class="portfolio-grid" style="margin-top:34px">
+    <div class="portfolio-grid" style="margin-top:34px" aria-label="Портфолио">
       <a class="project" href="#portfolio" data-gallery="Marina" aria-label="Открыть портфолио: День рождения Марины">
         <img src="marina/1.jpeg" alt="День рождения Марины — особняк «Дом Вишневских»" loading="lazy" decoding="async">
         <h3>День рождения Марины <span class="project-arrow" aria-hidden="true">↗</span></h3>
@@ -245,8 +246,7 @@ img{max-width:100%}
     </div>
 <div class="more-row">
       <button class="pill more-btn" type="button" id="moreBtn">Ещё <span aria-hidden="true">↓</span></button>
-    </div>
-  </div>
+</div>
 </section>
 <section class="section contact-section" id="contact">
   <div class="wrap contact-layout">
@@ -254,8 +254,7 @@ img{max-width:100%}
       <span class="eyebrow">Обратная связь</span>
     </div>
     <div class="contact-details">
-      <div class="contact-list" aria-label="Способы связи">
-        <div class="social-links" aria-label="Способы связи">
+      <div class="social-links">
           <a class="social-link" href="https://t.me/marie_apple" target="_blank" rel="noopener noreferrer" aria-label="Telegram" title="Telegram">
             <svg viewBox="0 0 24 24" aria-hidden="true" fill="none"><path d="M21.9 4.3 18.9 19c-.2 1-.8 1.2-1.7.8l-4.6-3.4c-1-.7-1.8-.3-1.6.9l-.8 4.5s-.6 1.5-2.2.3L1.5 18.4c-1-.6-.4-1.5.7-1.9l18-7.4c1-.5.4-1.1-.9-.6L3.6 12.9c-1.2.4-2.4-.4-2.7-1.5C.6 10.3 1.3 9.3 2.6 8.8l17.5-7.1c1.1-.5 2 .3 1.8 2.6z" fill="#171715"/></svg>
           </a>
@@ -269,7 +268,6 @@ img{max-width:100%}
             <svg viewBox="0 0 24 24" aria-hidden="true" fill="none"><path d="M5 4.5h3l1.5 4-2 1.5a12.5 12.5 0 0 0 6.5 6.5l1.5-2 4 1.5v3c0 .8-.7 1.5-1.5 1.5C10 20 4 14 3.5 6c0-.8.7-1.5 1.5-1.5z" stroke="#171715" stroke-width="1.6" stroke-linejoin="round"/></svg>
           </a>
         </div>
-      </div>
     </div>
   </div>
 </section>
@@ -321,7 +319,7 @@ const galleryProjects={
   anastasia:{title:'День рождения Анастасии в итальянском стиле · Загородный отель «Сенешаль»',folder:'anastasia',count:14},
   zarif:{title:'Свадьба Зарифа и Амины · Петровский Путевой дворец',folder:'zarif',count:10}
 };
-let activeGallery=null, activePhoto=1, lastFocusedProject=null;
+let activeGallery=null, activePhoto=1, lastFocusedProject=null, lastFocused=null;
 const preloadCache=new Set();
 function preloadPhoto(folder,num,count){
   if(num<1||num>count)return;
@@ -349,6 +347,7 @@ document.querySelectorAll('.project[data-gallery]').forEach(project=>{
     event.preventDefault();
     activeGallery=project.dataset.gallery;
     lastFocusedProject=project;
+    lastFocused=document.activeElement;
     const gallery=galleryProjects[activeGallery];
     galleryTitle.textContent=gallery.title;
     showGalleryPhoto(1);
@@ -362,7 +361,8 @@ function closeGallery(){
   galleryModal.classList.remove('open');
   document.body.style.overflow='';
   galleryImage.src='';
-  if(lastFocusedProject)lastFocusedProject.focus();
+  if(lastFocused&&document.contains(lastFocused))lastFocused.focus();else if(lastFocusedProject)lastFocusedProject.focus();
+  lastFocused=null;
 }
 galleryClose.addEventListener('click',closeGallery);
 galleryPrev.addEventListener('click',()=>showGalleryPhoto(activePhoto-1));
