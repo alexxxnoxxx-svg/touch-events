@@ -20,6 +20,9 @@
 <meta name="twitter:image" content="https://alexxxnoxxx-svg.github.io/touch-events/og-image.jpg?v=2">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <title>TOUCH — Events & Services</title>
 <style>
 /* ===== База ===== */
@@ -53,10 +56,17 @@ img{max-width:100%}
 .pill.outline{color:var(--ink);border-color:rgba(255,255,255,.7);background:rgba(255,255,255,.32);box-shadow:0 6px 20px rgba(0,0,0,.06),inset 0 1px 0 rgba(255,255,255,.8);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%)}
 .pill.outline:hover{background:rgba(255,255,255,.72);color:var(--ink)}
 
+/* ===== Шапка-представление ===== */
+.intro{padding:56px 0 0;text-align:center}
+.intro h1{font-family:"Playfair Display","Times New Roman",serif;font-weight:400;font-size:clamp(32px,4.6vw,58px);line-height:1.12;letter-spacing:-.01em;margin:22px auto 0;max-width:900px}
+.intro h1 em{font-style:italic;color:var(--accent)}
+.intro-rule{display:block;width:64px;height:1px;margin:34px auto 0;background:linear-gradient(90deg,transparent,var(--accent),transparent)}
+.intro p{font-size:13px;line-height:1.9;color:var(--muted);max-width:520px;margin:30px auto 0}
+
 /* ===== Портфолио ===== */
 .portfolio{padding-top:44px}
 .portfolio-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,1.7vw,24px)}
-.project{min-width:0;padding:10px 10px 16px;border:1px solid rgba(255,255,255,.78);border-radius:24px;background:linear-gradient(145deg,rgba(255,255,255,.66),rgba(255,255,255,.25));box-shadow:var(--glass-shadow);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);overflow:hidden;transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+.project{position:relative;min-width:0;padding:10px 10px 16px;border:1px solid rgba(255,255,255,.78);border-radius:24px;background:linear-gradient(145deg,rgba(255,255,255,.66),rgba(255,255,255,.25));box-shadow:var(--glass-shadow);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);overflow:hidden;transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
 .project:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.95);box-shadow:0 20px 44px rgba(44,39,31,.12),inset 0 1px 0 #fff}
 .project img,.project-image-fallback{border-radius:16px}
 .project img{width:100%;aspect-ratio:.83;object-fit:cover;display:block;filter:saturate(.84);transition:filter .3s,transform .5s}
@@ -65,17 +75,6 @@ img{max-width:100%}
 .project h3{font-weight:500;font-size:14px;margin:16px 0 5px;padding:0 3px}
 .project>span:not(.project-arrow){display:inline-block;padding:0 3px;font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
 .project .project-arrow{float:right;border:1px solid rgba(255,255,255,.75);background:rgba(255,255,255,.55);box-shadow:inset 0 1px 0 #fff,0 4px 12px rgba(0,0,0,.06);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-radius:50%;width:26px;height:26px;display:grid;place-items:center;margin-top:-3px}
-
-/* ===== Основательница ===== */
-.about{display:grid;grid-template-columns:1fr .9fr .55fr;gap:6vw;align-items:center}
-.about-copy h2{font-weight:400;font-size:40px;line-height:1.05;letter-spacing:-.04em;margin:14px 0 0}
-.about-copy p{font-size:13px;line-height:1.8;color:var(--muted);max-width:390px;margin:24px 0}
-.about-photo{width:100%;height:440px;object-fit:cover;border-radius:26px;border:1px solid rgba(255,255,255,.72);box-shadow:0 18px 44px rgba(44,39,31,.10),inset 0 1px 0 #fff}
-.about-photo-fallback{width:100%;height:440px;display:grid;place-items:center;padding:28px;text-align:center;background:#e8e2d8;color:#625b51;font-size:13px;line-height:1.6;border-radius:26px}
-.about-stats{display:grid;gap:25px}
-.about-stats>div{padding:19px 17px;border:1px solid rgba(255,255,255,.72);border-radius:20px;background:linear-gradient(140deg,rgba(255,255,255,.58),rgba(255,255,255,.24));box-shadow:var(--glass-shadow)}
-.about-stats strong{display:block;font-size:35px;font-weight:350;letter-spacing:-.05em}
-.about-stats span{font-size:11px;color:var(--muted)}
 
 /* ===== Контакты ===== */
 .contact-section{margin:0 auto;width:min(calc(100% - 5vw),1500px);border:1px solid rgba(255,255,255,.78);border-radius:32px;background:linear-gradient(145deg,rgba(255,255,255,.62),rgba(255,255,255,.30));box-shadow:var(--glass-shadow)}
@@ -86,6 +85,20 @@ img{max-width:100%}
 .contact-link{position:relative;display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0;padding:22px 2px;border:1px solid rgba(255,255,255,.78);border-radius:18px;background:linear-gradient(135deg,rgba(255,255,255,.72),rgba(255,255,255,.30));box-shadow:0 8px 24px rgba(38,33,25,.055),inset 0 1px 0 #fff;font-size:14px;-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);transition:transform .22s,box-shadow .22s,background .22s}
 .contact-link:hover{color:var(--ink);transform:translateY(-3px);background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(255,255,255,.5))}
 .contact-link span:last-child{font-size:18px;color:#a49b8d}
+.social-links{display:flex;justify-content:center;gap:20px}
+.social-link{width:64px;height:64px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.78);border-radius:50%;background:linear-gradient(135deg,rgba(255,255,255,.78),rgba(245,242,235,.4));box-shadow:0 8px 24px rgba(38,33,25,.07),inset 0 1px 0 #fff;-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);transition:transform .22s,box-shadow .22s,background .22s}
+.social-link:hover{transform:translateY(-4px);background:linear-gradient(135deg,#fff,rgba(240,235,226,.6));box-shadow:0 14px 30px rgba(38,33,25,.14),inset 0 1px 0 #fff}
+.social-link:active{transform:scale(.95)}
+.social-link svg{width:24px;height:24px;display:block}
+.more-row{display:flex;justify-content:center;margin-top:clamp(22px,3vw,36px)}
+.more-btn{min-width:180px;padding:14px 34px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.project-more{display:grid;place-items:center;min-height:clamp(280px,26vw,420px);border:1px dashed rgba(181,164,138,.55);border-radius:24px;background:transparent;box-shadow:none}
+.project-more:hover{transform:translateY(-4px);border-color:var(--accent)}
+.project-more .pill{pointer-events:none}
+.project.is-empty .project-image-fallback{background:linear-gradient(145deg,#ece7dd,#e2dcd0);color:#8b8377}
+.project-badge{position:absolute;top:20px;left:20px;z-index:2;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:#8b8377}
+.project.is-empty{cursor:default}
+.project.is-empty:hover{transform:none;border-color:rgba(255,255,255,.78);box-shadow:var(--glass-shadow)}
 
 /* ===== Модальная галерея ===== */
 .gallery-modal{position:fixed;inset:0;z-index:1000;display:none;background:rgba(15,15,14,.76);-webkit-backdrop-filter:blur(28px) saturate(140%);backdrop-filter:blur(28px) saturate(140%);color:#fff;padding:24px;align-items:center;justify-content:center}
@@ -109,10 +122,6 @@ img{max-width:100%}
   .portfolio{padding-top:40px}
   .portfolio-grid{grid-template-columns:repeat(2,1fr);gap:28px 14px}
   .project img,.project-image-fallback{aspect-ratio:.83}
-  .about{grid-template-columns:1fr .9fr;gap:35px}
-  .about-stats{grid-column:1/-1;grid-template-columns:repeat(4,1fr)}
-  .about-photo,.about-photo-fallback{height:380px}
-  .about-stats>div{padding:16px 13px}
 }
 
 /* ===== Мобильный ===== */
@@ -121,12 +130,6 @@ img{max-width:100%}
   .section{padding:65px 0}
   .portfolio{padding-top:20px}
   .logo{font-size:24px}
-  .about-copy h2{font-size:clamp(28px,8vw,40px);overflow-wrap:anywhere}
-  .about-copy p{font-size:13px}
-  .about{grid-template-columns:1fr;gap:28px}
-  .about-photo,.about-photo-fallback{height:100vw;max-height:480px}
-  .about-stats{grid-template-columns:repeat(2,1fr);gap:24px}
-  .about-stats>div{border-radius:17px;padding:15px 12px}
   .portfolio-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}
   .project{padding:7px 7px 12px;border-radius:18px}
   .project img,.project-image-fallback{aspect-ratio:.75;border-radius:12px}
@@ -156,9 +159,20 @@ img{max-width:100%}
   </div>
 </header>
 
-<section class="section portfolio" id="portfolio">
+<section class="intro" aria-label="О нас">
   <div class="wrap">
-    <div class="portfolio-grid">
+    <span class="eyebrow">Агентство полного цикла</span>
+    <h1>Мы создаём события, <em>которые остаются</em></h1>
+    <span class="intro-rule" aria-hidden="true"></span>
+    <p>TOUCH — агентство полного цикла. От первой идеи и концепции до финального аккорда: берём на себя всё, чтобы вы просто жили этим днём.</p>
+  </div>
+</section>
+
+<section class="section portfolio" id="portfolio">
+  <div class="wrap" style="text-align:center">
+    <h2 class="portfolio-heading" style="font-family:'Playfair Display','Times New Roman',serif;font-weight:400;font-size:clamp(28px,3.4vw,44px);letter-spacing:-.01em;margin:0 0 6px">Наши работы</h2>
+  </div>
+    <div class="portfolio-grid" style="margin-top:34px">
       <a class="project" href="#portfolio" data-gallery="Marina" aria-label="Открыть портфолио: День рождения Марины">
         <img src="marina/1.jpeg" alt="День рождения Марины — особняк «Дом Вишневских»" loading="lazy" decoding="async">
         <h3>День рождения Марины <span class="project-arrow" aria-hidden="true">↗</span></h3>
@@ -179,15 +193,59 @@ img{max-width:100%}
         <h3>День рождения Анастасии в итальянском стиле <span class="project-arrow" aria-hidden="true">↗</span></h3>
         <span>Загородный отель «Сенешаль»</span>
       </a>
+      <!-- 8 тестовых карточек: показываются по 4 по нажатию «Ещё» -->
+      <a class="project is-empty" href="#portfolio" hidden aria-label="Тестовое портфолио 1 — скоро">
+        <div class="project-image-fallback">Портфолио скоро появится</div>
+        <span class="project-badge">тест</span>
+        <h3>Новый проект <span class="project-arrow" aria-hidden="true">↗</span></h3>
+        <span>Скоро</span>
+      </a>
+      <a class="project is-empty" href="#portfolio" hidden aria-label="Тестовое портфолио 2 — скоро">
+        <div class="project-image-fallback">Портфолио скоро появится</div>
+        <span class="project-badge">тест</span>
+        <h3>Новый проект <span class="project-arrow" aria-hidden="true">↗</span></h3>
+        <span>Скоро</span>
+      </a>
+      <a class="project is-empty" href="#portfolio" hidden aria-label="Тестовое портфолио 3 — скоро">
+        <div class="project-image-fallback">Портфолио скоро появится</div>
+        <span class="project-badge">тест</span>
+        <h3>Новый проект <span class="project-arrow" aria-hidden="true">↗</span></h3>
+        <span>Скоро</span>
+      </a>
+      <a class="project is-empty" href="#portfolio" hidden aria-label="Тестовое портфолио 4 — скоро">
+        <div class="project-image-fallback">Портфолио скоро появится</div>
+        <span class="project-badge">тест</span>
+        <h3>Новый проект <span class="project-arrow" aria-hidden="true">↗</span></h3>
+        <span>Скоро</span>
+      </a>
+      <a class="project is-empty" href="#portfolio" hidden aria-label="Тестовое портфолио 5 — скоро">
+        <div class="project-image-fallback">Портфолио скоро появится</div>
+        <span class="project-badge">тест</span>
+        <h3>Новый проект <span class="project-arrow" aria-hidden="true">↗</span></h3>
+        <span>Скоро</span>
+      </a>
+      <a class="project is-empty" href="#portfolio" hidden aria-label="Тестовое портфолио 6 — скоро">
+        <div class="project-image-fallback">Портфолио скоро появится</div>
+        <span class="project-badge">тест</span>
+        <h3>Новый проект <span class="project-arrow" aria-hidden="true">↗</span></h3>
+        <span>Скоро</span>
+      </a>
+      <a class="project is-empty" href="#portfolio" hidden aria-label="Тестовое портфолио 7 — скоро">
+        <div class="project-image-fallback">Портфолио скоро появится</div>
+        <span class="project-badge">тест</span>
+        <h3>Новый проект <span class="project-arrow" aria-hidden="true">↗</span></h3>
+        <span>Скоро</span>
+      </a>
+      <a class="project is-empty" href="#portfolio" hidden aria-label="Тестовое портфолио 8 — скоро">
+        <div class="project-image-fallback">Портфолио скоро появится</div>
+        <span class="project-badge">тест</span>
+        <h3>Новый проект <span class="project-arrow" aria-hidden="true">↗</span></h3>
+        <span>Скоро</span>
+      </a>
     </div>
-  </div>
-</section>
-<section class="section" id="founder">
-  <span id="about"></span>
-  <div class="wrap about">
-    <div class="about-copy"><h2 class="about-heading">Основательница TOUCH</h2><p>Мария — основательница TOUCH и человек, который превращает идеи в события с характером. За годы работы в event-индустрии она научилась соединять эстетику, точную организацию и искреннее внимание к людям. Для Марии важна каждая деталь: от первой идеи и выбора команды до атмосферы самого дня. Её подход — слышать пожелания, продумывать всё заранее и создавать мероприятия, в которых гостям легко быть собой, а важные моменты остаются в памяти надолго.</p><a class="pill outline" href="#contact">Обсудить проект <span>→</span></a></div>
-    <img class="about-photo" src="maria-about.jpg" alt="Мария, основательница event-агентства TOUCH" loading="lazy" decoding="async">
-    <div class="about-stats"><div><strong>15+</strong><span>лет опыта</span></div><div><strong>100+</strong><span>реализованных проектов</span></div><div><strong>50+</strong><span>надёжных партнёров</span></div><div><strong>100%</strong><span>индивидуальный подход</span></div></div>
+<div class="more-row">
+      <button class="pill more-btn" type="button" id="moreBtn">Ещё <span aria-hidden="true">↓</span></button>
+    </div>
   </div>
 </section>
 <section class="section contact-section" id="contact">
@@ -197,10 +255,20 @@ img{max-width:100%}
     </div>
     <div class="contact-details">
       <div class="contact-list" aria-label="Способы связи">
-        <a class="contact-link" href="https://t.me/marie_apple" target="_blank" rel="noopener noreferrer"><span>Telegram</span><span>↗</span></a>
-        <a class="contact-link" href="https://www.instagram.com/mariayablokova" target="_blank" rel="noopener noreferrer"><span>Instagram</span><span>↗</span></a>
-        <a class="contact-link" href="https://vk.ru/mariyablokova" target="_blank" rel="noopener noreferrer"><span>ВКонтакте</span><span>↗</span></a>
-        <a class="contact-link" href="tel:+79096992848" aria-label="MAX — 8 909 699-28-48"><span>MAX</span><span>8 909 699-28-48</span></a>
+        <div class="social-links" aria-label="Способы связи">
+          <a class="social-link" href="https://t.me/marie_apple" target="_blank" rel="noopener noreferrer" aria-label="Telegram" title="Telegram">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none"><path d="M21.9 4.3 18.9 19c-.2 1-.8 1.2-1.7.8l-4.6-3.4c-1-.7-1.8-.3-1.6.9l-.8 4.5s-.6 1.5-2.2.3L1.5 18.4c-1-.6-.4-1.5.7-1.9l18-7.4c1-.5.4-1.1-.9-.6L3.6 12.9c-1.2.4-2.4-.4-2.7-1.5C.6 10.3 1.3 9.3 2.6 8.8l17.5-7.1c1.1-.5 2 .3 1.8 2.6z" fill="#171715"/></svg>
+          </a>
+          <a class="social-link" href="https://www.instagram.com/mariayablokova" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4" stroke="#171715" stroke-width="1.6"/><circle cx="12" cy="12" r="4.4" stroke="#171715" stroke-width="1.6"/><circle cx="17.6" cy="6.5" r="1.3" fill="#171715"/></svg>
+          </a>
+          <a class="social-link" href="https://vk.ru/mariyablokova" target="_blank" rel="noopener noreferrer" aria-label="ВКонтакте" title="ВКонтакте">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="#171715"><path d="M12.8 17.2c-5.6 0-9-3.9-9.2-10.4h2.9c.1 4.8 2.3 6.9 3.9 7.3V6.8h2.7v4.1c1.6-.2 3.3-2 3.9-4.1h2.7c-.4 2.5-2.2 4.3-3.4 5 1.2.6 3.2 2.2 4 5.4h-3c-.6-1.9-2.1-3.4-4.2-3.6v3.6z"/></svg>
+          </a>
+          <a class="social-link" href="tel:+79096992848" aria-label="MAX — 8 909 699-28-48" title="MAX · 8 909 699-28-48">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none"><path d="M5 4.5h3l1.5 4-2 1.5a12.5 12.5 0 0 0 6.5 6.5l1.5-2 4 1.5v3c0 .8-.7 1.5-1.5 1.5C10 20 4 14 3.5 6c0-.8.7-1.5 1.5-1.5z" stroke="#171715" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
       </div>
     </div>
   </div>
@@ -223,11 +291,21 @@ img{max-width:100%}
 </div>
 
 <script>
-document.querySelectorAll('.about-photo,.project img').forEach(img=>img.addEventListener('error',()=>{
-  if(img.classList.contains('about-photo')){const fallback=document.createElement('div');fallback.className='about-photo-fallback';fallback.textContent='Фотография основательницы временно недоступна';img.replaceWith(fallback);return;}
+document.querySelectorAll('.project img').forEach(img=>img.addEventListener('error',()=>{
   if(img.closest('.project')){const fallback=document.createElement('div');fallback.className='project-image-fallback';fallback.textContent='Визуальный пример временно недоступен';img.replaceWith(fallback);return;}
   img.style.display='none';
 },{once:true}));
+
+/* Кнопка «Ещё»: раскрывает тестовые карточки по 4, затем скрывается */
+const moreBtn=document.getElementById('moreBtn');
+const moreCards=[...document.querySelectorAll('.project[hidden]')];
+let shownCount=0;
+moreBtn.addEventListener('click',()=>{
+  const next=moreCards.slice(shownCount,shownCount+4);
+  next.forEach(card=>{card.hidden=false;});
+  shownCount+=next.length;
+  if(shownCount>=moreCards.length){moreBtn.remove();}
+});
 
 const galleryModal=document.getElementById('galleryModal');
 const galleryStage=document.getElementById('galleryStage');
