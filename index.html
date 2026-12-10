@@ -41,7 +41,7 @@ img{max-width:100%}
 .skip-link:focus{transform:translateY(0)}
 
 /* ===== Шапка (логотип по центру, без навигации) ===== */
-.header{position:static;padding:30px 0 10px;background:transparent;border:0;color:var(--ink)}
+.header{position:static;padding:30px 0 0;background:transparent;border:0;color:var(--ink)}
 .footer-logo-only{display:flex;justify-content:center;align-items:center;padding:20px}
 .logo{font-size:25px;letter-spacing:.17em;font-weight:300;line-height:1;color:var(--ink);display:inline-flex;flex-direction:column;align-items:center;white-space:nowrap}
 .logo small{display:block;font-size:7px;letter-spacing:.22em;text-align:center;align-self:center;margin-top:6px;white-space:nowrap}
@@ -63,7 +63,7 @@ img{max-width:100%}
 .intro p{font-size:13px;line-height:1.9;color:var(--muted);max-width:520px;margin:30px auto 0}
 
 /* ===== Портфолио ===== */
-.portfolio{padding-top:44px}
+.portfolio{padding-top:16px}
 .portfolio-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,1.7vw,24px)}
 .project{position:relative;min-width:0;padding:10px 10px 16px;border:1px solid rgba(255,255,255,.78);border-radius:24px;background:linear-gradient(145deg,rgba(255,255,255,.66),rgba(255,255,255,.25));box-shadow:var(--glass-shadow);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);overflow:hidden;transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
 .project:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.95);box-shadow:0 20px 44px rgba(44,39,31,.12),inset 0 1px 0 #fff}
@@ -72,8 +72,7 @@ img{max-width:100%}
 .project:hover img{transform:scale(1.015);filter:saturate(1)}
 .project-image-fallback{width:100%;aspect-ratio:.83;display:grid;place-items:center;padding:18px;text-align:center;background:#e8e2d8;color:#625b51;font-size:12px;line-height:1.5}
 .project h3{font-weight:500;font-size:14px;margin:16px 0 5px;padding:0 3px}
-.project>span:not(.project-arrow){display:inline-block;padding:0 3px;font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
-.project .project-arrow{float:right;border:1px solid rgba(255,255,255,.75);background:rgba(255,255,255,.55);box-shadow:inset 0 1px 0 #fff,0 4px 12px rgba(0,0,0,.06);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-radius:50%;width:26px;height:26px;display:grid;place-items:center;margin-top:-3px}
+.project>span{display:inline-block;padding:0 3px;font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
 
 /* ===== Контакты (без рамки, на общем фоне сайта) ===== */
 .contact-section{margin:0 auto;width:min(calc(100% - 5vw),1500px);border:0;border-radius:0;background:transparent;box-shadow:none;padding:40px 0 80px}
@@ -120,7 +119,7 @@ img{max-width:100%}
 @media(max-width:900px){
   .wrap{width:calc(100% - 48px)}
   .section{padding:75px 0}
-  .portfolio{padding-top:40px}
+  .portfolio{padding:16px 0}
   .portfolio-grid{grid-template-columns:repeat(2,1fr);gap:28px 14px}
   .project img,.project-image-fallback{aspect-ratio:.83}
 }
@@ -130,13 +129,13 @@ img{max-width:100%}
   .wrap{width:calc(100% - 36px)}
   .gallery-close,.gallery-nav{min-height:44px;min-width:44px}
   .section{padding:65px 0}
-  .portfolio{padding-top:20px}
+  .portfolio{padding:8px 0}
   .logo{font-size:24px}
   .portfolio-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}
   .project{padding:7px 7px 12px;border-radius:18px}
   .project img,.project-image-fallback{aspect-ratio:.75;border-radius:12px}
   .project h3{font-size:13px;line-height:1.4;margin-top:12px}
-  .project>span:not(.project-arrow){font-size:8px}
+  .project>span{font-size:8px}
   .contact-section{padding:28px 0 60px}
   .contact-layout{gap:28px}
   .contact-list{grid-template-columns:1fr}
@@ -162,74 +161,74 @@ img{max-width:100%}
 </header>
 
 <section class="section portfolio" id="portfolio">
-    <div class="portfolio-grid" id="portfolioGrid" style="margin-top:34px" aria-label="Портфолио">
+    <div class="portfolio-grid" id="portfolioGrid" style="margin-top:14px" aria-label="Портфолио">
       <a class="project" href="#portfolio" data-gallery="Marina" aria-label="Открыть портфолио: День рождения Марины">
         <img src="marina/1.jpeg" alt="День рождения Марины — особняк «Дом Вишневских»" loading="lazy" decoding="async">
-        <h3>День рождения Марины <span class="project-arrow" aria-hidden="true">↗</span></h3>
+        <h3>День рождения Марины</h3>
         <span>Особняк «Дом Вишневских»</span>
       </a>
       <a class="project" href="#portfolio" data-gallery="valeriaiandrey" aria-label="Открыть портфолио: Свадьба Валерии и Андрея">
         <img src="valeriaiandrey/1.jpeg" alt="Свадьба Валерии и Андрея — Lotte Hotel Moscow &amp; Loft Hall" loading="lazy" decoding="async">
-        <h3>Свадьба Валерии и Андрея <span class="project-arrow" aria-hidden="true">↗</span></h3>
+        <h3>Свадьба Валерии и Андрея</h3>
         <span>Lotte Hotel Moscow &amp; Loft Hall</span>
       </a>
       <a class="project" href="#portfolio" data-gallery="zarif" aria-label="Открыть портфолио: Свадьба Зарифа и Амины">
         <img src="zarif/1.jpeg" alt="Свадьба Зарифа и Амины — Петровский Путевой дворец" loading="lazy" decoding="async">
-        <h3>Свадьба Зарифа и Амины <span class="project-arrow" aria-hidden="true">↗</span></h3>
+        <h3>Свадьба Зарифа и Амины</h3>
         <span>Петровский Путевой дворец</span>
       </a>
       <a class="project" href="#portfolio" data-gallery="anastasia" aria-label="Открыть портфолио: День рождения Анастасии в итальянском стиле">
         <img src="anastasia/1.jpeg" alt="День рождения Анастасии в итальянском стиле — загородный отель «Сенешаль»" loading="lazy" decoding="async">
-        <h3>День рождения Анастасии в итальянском стиле <span class="project-arrow" aria-hidden="true">↗</span></h3>
+        <h3>День рождения Анастасии в итальянском стиле</h3>
         <span>Загородный отель «Сенешаль»</span>
       </a>
       <!-- 8 тестовых карточек: показываются по 4 по нажатию «Ещё» -->
       <a class="project is-empty" href="#portfolio" hidden aria-label="Тестовое портфолио 1 — скоро">
         <div class="project-image-fallback">Портфолио скоро появится</div>
         <span class="project-badge">тест</span>
-        <h3>Новый проект <span class="project-arrow" aria-hidden="true">↗</span></h3>
+        <h3>Новый проект</h3>
         <span>Скоро</span>
       </a>
       <a class="project is-empty" href="#portfolio" hidden aria-label="Тестовое портфолио 2 — скоро">
         <div class="project-image-fallback">Портфолио скоро появится</div>
         <span class="project-badge">тест</span>
-        <h3>Новый проект <span class="project-arrow" aria-hidden="true">↗</span></h3>
+        <h3>Новый проект</h3>
         <span>Скоро</span>
       </a>
       <a class="project is-empty" href="#portfolio" hidden aria-label="Тестовое портфолио 3 — скоро">
         <div class="project-image-fallback">Портфолио скоро появится</div>
         <span class="project-badge">тест</span>
-        <h3>Новый проект <span class="project-arrow" aria-hidden="true">↗</span></h3>
+        <h3>Новый проект</h3>
         <span>Скоро</span>
       </a>
       <a class="project is-empty" href="#portfolio" hidden aria-label="Тестовое портфолио 4 — скоро">
         <div class="project-image-fallback">Портфолио скоро появится</div>
         <span class="project-badge">тест</span>
-        <h3>Новый проект <span class="project-arrow" aria-hidden="true">↗</span></h3>
+        <h3>Новый проект</h3>
         <span>Скоро</span>
       </a>
       <a class="project is-empty" href="#portfolio" hidden aria-label="Тестовое портфолио 5 — скоро">
         <div class="project-image-fallback">Портфолио скоро появится</div>
         <span class="project-badge">тест</span>
-        <h3>Новый проект <span class="project-arrow" aria-hidden="true">↗</span></h3>
+        <h3>Новый проект</h3>
         <span>Скоро</span>
       </a>
       <a class="project is-empty" href="#portfolio" hidden aria-label="Тестовое портфолио 6 — скоро">
         <div class="project-image-fallback">Портфолио скоро появится</div>
         <span class="project-badge">тест</span>
-        <h3>Новый проект <span class="project-arrow" aria-hidden="true">↗</span></h3>
+        <h3>Новый проект</h3>
         <span>Скоро</span>
       </a>
       <a class="project is-empty" href="#portfolio" hidden aria-label="Тестовое портфолио 7 — скоро">
         <div class="project-image-fallback">Портфолио скоро появится</div>
         <span class="project-badge">тест</span>
-        <h3>Новый проект <span class="project-arrow" aria-hidden="true">↗</span></h3>
+        <h3>Новый проект</h3>
         <span>Скоро</span>
       </a>
       <a class="project is-empty" href="#portfolio" hidden aria-label="Тестовое портфолио 8 — скоро">
         <div class="project-image-fallback">Портфолио скоро появится</div>
         <span class="project-badge">тест</span>
-        <h3>Новый проект <span class="project-arrow" aria-hidden="true">↗</span></h3>
+        <h3>Новый проект</h3>
         <span>Скоро</span>
       </a>
     </div>
