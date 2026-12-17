@@ -1,0 +1,58 @@
+{
+  "teaser": {
+    "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-d5de843701d8819180dc53b3d109ca9f_10e6bd90ab808191906d11ab9953458e&account_id=personal",
+    "file": "Teaser_Alexander40.mp4"
+  },
+  "route": {
+    "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-3d162b3ce3988191bcdd59e0030855ea_10e6bd90ab808191906d11ab9953458e&account_id=personal",
+    "file": "Wall_01_Route40.mp4"
+  },
+  "after": {
+    "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-573f92fc2d208191a67002cd9ed9283c_10e6bd90ab808191906d11ab9953458e&account_id=personal",
+    "file": "Wall_02_AfterDark.mp4"
+  },
+  "sunset": {
+    "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-44bdfdd7a230819199b6021ba58a917b_10e6bd90ab808191906d11ab9953458e&account_id=personal",
+    "file": "Wall_03_Ride_Sunset.mp4"
+  },
+  "sunrise": {
+    "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-a431a6651eb08191a079db76f95d13db_10e6bd90ab808191906d11ab9953458e&account_id=personal",
+    "file": "Wall_04_Ride_Sunrise.mp4"
+  },
+  "open": {
+    "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-49de8bd18470819189a4629a7d528384_10e6bd90ab808191906d11ab9953458e&account_id=personal",
+    "file": "Alexander_40_Opening.mp4"
+  },
+  "disk": {
+    "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-44ac0b9e49e081919c052c6f5f6de561_10e6bd90ab808191906d11ab9953458e&account_id=personal",
+    "file": "Alexander_40_Sunset_Loop.mp4"
+  },
+  "line": {
+    "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-0e863f918038819197ffe1a65e222a65_10e6bd90ab808191906d11ab9953458e&account_id=personal",
+    "file": "Alexander_40_Horizon.mp4"
+  },
+  "compare": {
+    "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-a4643e16281081919d1d53e64b9bda65_10e6bd90ab808191906d11ab9953458e&account_id=personal",
+    "file": "Walls_Comparison.mp4"
+  },
+  "original": {
+    "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-23a234a279f08191ac20935867392adc_10e6bd90ab808191906d11ab9953458e&account_id=personal",
+    "file": "IMG_0906.MP4"
+  },
+  "mask": {
+    "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-eb03858795988191b3d4375bf3989bca_10e6bd90ab808191906d11ab9953458e&account_id=personal",
+    "file": "Mask_3840_1200.webp"
+  },
+  "concept": {
+    "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-d2a8483adb4c819191ba2bc2ccda29db_10e6bd90ab808191906d11ab9953458e&account_id=personal",
+    "file": "Alexander_40_Concept.pdf"
+  },
+  "stage": {
+    "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-cc3c92ba03f881918df7d9f1c477cfa1_10e6bd90ab808191906d11ab9953458e&account_id=personal",
+    "file": "Рок-праздник под ледяными лазерами.png"
+  },
+  "bike": {
+    "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-4d58b3ea98708191a5bd23a90d2bdde3_10e6bd90ab808191906d11ab9953458e&account_id=personal",
+    "file": "Чёрный кафе-рейсер в огненном свете.png"
+  }
+}
