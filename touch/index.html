@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f8f7f4">
-<meta name="description" content="TOUCH — агентство полного цикла. Мы создаём события, которые остаются.">
+<meta name="description" content="Организация частных и корпоративных мероприятий под ключ.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:site_name" content="TOUCH — Events & Services">
@@ -19,13 +19,10 @@
 <meta name="twitter:image" content="https://alexxxnoxxx-svg.github.io/touch-events/og-image.jpg?v=2">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <title>TOUCH — Events & Services</title>
 <style>
 /* ===== База ===== */
-:root{--paper:#f8f7f4;--ink:#171715;--muted:#77756f;--line:#dedcd5;--accent:#b5a48a;--max:1440px;--glass-shadow:0 14px 38px rgba(44,39,31,.075),inset 0 1px 0 rgba(255,255,255,.88);--glass-blur:blur(24px) saturate(165%)}
+:root{--paper:#f8f7f4;--ink:#171715;--muted:#77756f;--line:#dedcd5;--accent:#b5a48a;--max:1440px;--space:clamp(24px,3vw,40px);--grid-gap:clamp(12px,1.7vw,24px);--glass-shadow:0 14px 38px rgba(44,39,31,.075),inset 0 1px 0 rgba(255,255,255,.88);--glass-blur:blur(24px) saturate(165%)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;overflow-x:clip}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-weight:400;-webkit-font-smoothing:antialiased;overflow-x:clip;
@@ -34,15 +31,14 @@ a{color:inherit;text-decoration:none}
 button{font:inherit}
 img{max-width:100%}
 :where(a,button):focus-visible{outline:2px solid var(--accent);outline-offset:4px}
-.wrap{width:min(var(--max),calc(100% - 9vw));margin:auto}
+.wrap{width:min(var(--max),calc(100% - 2 * var(--space)));margin:0 auto}
+main{display:flex;flex-direction:column;gap:var(--space);padding-block:var(--space)}
 .eyebrow{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
-.section{padding:100px 0}
 .skip-link{position:fixed;left:12px;top:12px;z-index:1000;padding:10px 14px;background:#fff;color:#171715;border:2px solid #171715;border-radius:8px;transform:translateY(-180%)}
 .skip-link:focus{transform:translateY(0)}
 
 /* ===== Шапка (логотип по центру, без навигации) ===== */
-.header{position:static;padding:30px 0 10px;background:transparent;border:0;color:var(--ink)}
-.footer-logo-only{display:flex;justify-content:center;align-items:center;padding:20px}
+.header h1{display:flex;justify-content:center;margin:0}
 .logo{font-size:25px;letter-spacing:.17em;font-weight:300;line-height:1;color:var(--ink);display:inline-flex;flex-direction:column;align-items:center;white-space:nowrap}
 .logo small{display:block;font-size:7px;letter-spacing:.22em;text-align:center;align-self:center;margin-top:6px;white-space:nowrap}
 
@@ -55,42 +51,37 @@ img{max-width:100%}
 .pill.outline{color:var(--ink);border-color:rgba(255,255,255,.7);background:rgba(255,255,255,.32);box-shadow:0 6px 20px rgba(0,0,0,.06),inset 0 1px 0 rgba(255,255,255,.8);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%)}
 .pill.outline:hover{background:rgba(255,255,255,.72);color:var(--ink)}
 
-/* ===== Шапка-представление ===== */
-.intro{padding:56px 0 0;text-align:center}
-.intro h1{font-family:"Playfair Display","Times New Roman",serif;font-weight:400;font-size:clamp(32px,4.6vw,58px);line-height:1.12;letter-spacing:-.01em;margin:22px auto 0;max-width:900px}
-.intro h1 em{font-style:italic;color:var(--accent)}
-.intro-rule{display:block;width:64px;height:1px;margin:34px auto 0;background:linear-gradient(90deg,transparent,var(--accent),transparent)}
-.intro p{font-size:13px;line-height:1.9;color:var(--muted);max-width:520px;margin:30px auto 0}
-
 /* ===== Портфолио ===== */
-.portfolio{padding-top:44px}
-.portfolio-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,1.7vw,24px)}
+.portfolio{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space)}
+.portfolio-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--grid-gap)}
+.project:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto}
+@supports(grid-template-rows:subgrid){
+  .project:not([hidden]){grid-row:span 3;grid-template-rows:subgrid;row-gap:0}
+}
 .project{position:relative;min-width:0;padding:10px 10px 16px;border:1px solid rgba(255,255,255,.78);border-radius:24px;background:linear-gradient(145deg,rgba(255,255,255,.66),rgba(255,255,255,.25));box-shadow:var(--glass-shadow);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);overflow:hidden;transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
 .project:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.95);box-shadow:0 20px 44px rgba(44,39,31,.12),inset 0 1px 0 #fff}
-.project img,.project-image-fallback{border-radius:16px}
+.project img,.project-image-fallback{align-self:start;border-radius:16px}
 .project img{width:100%;aspect-ratio:.83;object-fit:cover;display:block;filter:saturate(.84);transition:filter .3s,transform .5s}
 .project:hover img{transform:scale(1.015);filter:saturate(1)}
-.project-image-fallback{width:100%;aspect-ratio:.83;display:grid;place-items:center;padding:18px;text-align:center;background:#e8e2d8;color:#625b51;font-size:12px;line-height:1.5}
-.project h3{font-weight:500;font-size:14px;margin:16px 0 5px;padding:0 3px}
-.project>span:not(.project-arrow){display:inline-block;padding:0 3px;font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
-.project .project-arrow{float:right;border:1px solid rgba(255,255,255,.75);background:rgba(255,255,255,.55);box-shadow:inset 0 1px 0 #fff,0 4px 12px rgba(0,0,0,.06);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-radius:50%;width:26px;height:26px;display:grid;place-items:center;margin-top:-3px}
+.project-image-fallback{width:100%;aspect-ratio:.83;display:grid;place-items:center;padding:clamp(8px,2vw,18px);overflow-wrap:anywhere;text-align:center;background:#e8e2d8;color:#625b51;font-size:12px;line-height:1.5}
+.project h2{display:flex;align-items:flex-start;justify-content:space-between;gap:6px;overflow-wrap:anywhere;font-weight:500;font-size:14px;line-height:1.4;margin:16px 0 5px;padding:0 3px}
+.project>span:not(.project-badge){padding:0 3px;font-size:9px;line-height:1.45;overflow-wrap:anywhere;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.project .project-arrow{flex:none;border:1px solid rgba(255,255,255,.75);background:rgba(255,255,255,.55);box-shadow:inset 0 1px 0 #fff,0 4px 12px rgba(0,0,0,.06);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-radius:50%;width:26px;height:26px;display:grid;place-items:center;margin-top:-3px}
 
 /* ===== Контакты (без рамки, на общем фоне сайта) ===== */
-.contact-section{margin:0 auto;width:min(calc(100% - 5vw),1500px);border:0;border-radius:0;background:transparent;box-shadow:none;padding:40px 0 80px}
-.contact-layout{display:flex;flex-direction:column;align-items:center;gap:44px;text-align:center}
+.contact-layout{display:flex;flex-direction:column;align-items:center;gap:var(--grid-gap);text-align:center}
 .contact-copy{width:100%;text-align:center}
 .contact-details{width:min(720px,100%)}
 .contact-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .contact-link{position:relative;display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0;padding:22px 2px;border:1px solid rgba(255,255,255,.78);border-radius:18px;background:linear-gradient(135deg,rgba(255,255,255,.72),rgba(255,255,255,.30));box-shadow:0 8px 24px rgba(38,33,25,.055),inset 0 1px 0 #fff;font-size:14px;-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);transition:transform .22s,box-shadow .22s,background .22s}
 .contact-link:hover{color:var(--ink);transform:translateY(-3px);background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(255,255,255,.5))}
 .contact-link span:last-child{font-size:18px;color:#a49b8d}
-.social-links{display:flex;justify-content:center;gap:20px}
-.social-link{width:64px;height:64px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.78);border-radius:50%;background:linear-gradient(135deg,rgba(255,255,255,.78),rgba(245,242,235,.4));box-shadow:0 8px 24px rgba(38,33,25,.07),inset 0 1px 0 #fff;-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);transition:transform .22s,box-shadow .22s,background .22s}
+.social-links{display:flex;justify-content:center;gap:var(--grid-gap)}
+.social-link{width:clamp(46px,15vw,64px);aspect-ratio:1;display:grid;place-items:center;border:1px solid rgba(255,255,255,.78);border-radius:50%;background:linear-gradient(135deg,rgba(255,255,255,.78),rgba(245,242,235,.4));box-shadow:0 8px 24px rgba(38,33,25,.07),inset 0 1px 0 #fff;-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);transition:transform .22s,box-shadow .22s,background .22s}
 .social-link:hover{transform:translateY(-4px);background:linear-gradient(135deg,#fff,rgba(240,235,226,.6));box-shadow:0 14px 30px rgba(38,33,25,.14),inset 0 1px 0 #fff}
 .social-link:active{transform:scale(.95)}
 .social-link svg{width:24px;height:24px;display:block}
-.more-row{display:flex;justify-content:center;margin-top:clamp(22px,3vw,36px)}
-.more-btn{min-width:180px;padding:14px 34px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.more-btn{justify-self:center;min-width:180px;padding:14px 34px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
 .project-more{display:grid;place-items:center;min-height:clamp(280px,26vw,420px);border:1px dashed rgba(181,164,138,.55);border-radius:24px;background:transparent;box-shadow:none}
 .project-more:hover{transform:translateY(-4px);border-color:var(--accent)}
 .project-more .pill{pointer-events:none}
@@ -116,34 +107,28 @@ img{max-width:100%}
 
 /* ===== Планшет ===== */
 @media(max-width:900px){
-  .wrap{width:calc(100% - 48px)}
-  .section{padding:75px 0}
-  .portfolio{padding-top:40px}
-  .portfolio-grid{grid-template-columns:repeat(2,1fr);gap:28px 14px}
-  .project img,.project-image-fallback{aspect-ratio:.83}
+  .portfolio-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
 /* ===== Мобильный ===== */
 @media(max-width:640px){
   .wrap{width:calc(100% - 36px)}
   .gallery-close,.gallery-nav{min-height:44px;min-width:44px}
-  .section{padding:65px 0}
-  .portfolio{padding-top:20px}
   .logo{font-size:24px}
-  .portfolio-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}
   .project{padding:7px 7px 12px;border-radius:18px}
   .project img,.project-image-fallback{aspect-ratio:.75;border-radius:12px}
-  .project h3{font-size:13px;line-height:1.4;margin-top:12px}
-  .project>span:not(.project-arrow){font-size:8px}
-  .contact-section{padding:28px 0 60px}
-  .contact-layout{gap:28px}
+  .project h2{font-size:13px;margin-top:12px}
+  .project .project-arrow{width:22px;height:22px;margin-top:-2px}
+  .project>span:not(.project-badge){font-size:8px}
   .contact-list{grid-template-columns:1fr}
   .contact-link{padding:18px 15px;border-radius:16px}
   .eyebrow{font-size:9px}
   .gallery-modal{padding:12px}
   .gallery-dialog{height:94svh;padding:12px;border-radius:20px}
   .gallery-top{align-items:flex-start}
-  .gallery-title{max-width:75%}
+  .gallery-close{flex:none;white-space:nowrap}
+  .gallery-title{min-width:0;overflow-wrap:anywhere}
+  .gallery-bottom{gap:clamp(8px,3vw,18px)}
   .gallery-nav{padding:9px 12px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
@@ -152,103 +137,88 @@ img{max-width:100%}
 </head>
 <body>
 <a class="skip-link" href="#portfolio">Перейти к содержимому</a>
-<main id="top">
+<main class="wrap" id="top">
 <header class="header">
-  <div class="wrap footer-logo-only">
+  <h1>
     <a class="logo" href="#top" aria-label="TOUCH — на главную">TOUCH<small>EVENTS &amp; SERVICES</small></a>
-  </div>
+  </h1>
 </header>
 
-<section class="intro" aria-label="О нас">
-  <div class="wrap">
-    <span class="eyebrow">Агентство полного цикла</span>
-    <h1>Мы создаём события, <em>которые остаются</em></h1>
-    <span class="intro-rule" aria-hidden="true"></span>
-    <p>TOUCH — агентство полного цикла. От первой идеи и концепции до финального аккорда: берём на себя всё, чтобы вы просто жили этим днём.</p>
-  </div>
-</section>
-
-<section class="section portfolio" id="portfolio">
-  <div class="wrap" style="text-align:center">
-    <h2 class="portfolio-heading" style="font-family:'Playfair Display','Times New Roman',serif;font-weight:400;font-size:clamp(28px,3.4vw,44px);letter-spacing:-.01em;margin:0 0 6px">Наши работы</h2>
-  </div>
-    <div class="portfolio-grid" style="margin-top:34px" aria-label="Портфолио">
+<section class="portfolio" id="portfolio" aria-label="Портфолио">
+    <div class="portfolio-grid">
       <a class="project" href="#portfolio" data-gallery="Marina" aria-label="Открыть портфолио: День рождения Марины">
         <img src="marina/1.jpeg" alt="День рождения Марины — особняк «Дом Вишневских»" loading="lazy" decoding="async">
-        <h3>День рождения Марины <span class="project-arrow" aria-hidden="true">↗</span></h3>
+        <h2>День рождения Марины <span class="project-arrow" aria-hidden="true">↗</span></h2>
         <span>Особняк «Дом Вишневских»</span>
       </a>
       <a class="project" href="#portfolio" data-gallery="valeriaiandrey" aria-label="Открыть портфолио: Свадьба Валерии и Андрея">
         <img src="valeriaiandrey/1.jpeg" alt="Свадьба Валерии и Андрея — Lotte Hotel Moscow &amp; Loft Hall" loading="lazy" decoding="async">
-        <h3>Свадьба Валерии и Андрея <span class="project-arrow" aria-hidden="true">↗</span></h3>
+        <h2>Свадьба Валерии и Андрея <span class="project-arrow" aria-hidden="true">↗</span></h2>
         <span>Lotte Hotel Moscow &amp; Loft Hall</span>
       </a>
       <a class="project" href="#portfolio" data-gallery="zarif" aria-label="Открыть портфолио: Свадьба Зарифа и Амины">
         <img src="zarif/1.jpeg" alt="Свадьба Зарифа и Амины — Петровский Путевой дворец" loading="lazy" decoding="async">
-        <h3>Свадьба Зарифа и Амины <span class="project-arrow" aria-hidden="true">↗</span></h3>
+        <h2>Свадьба Зарифа и Амины <span class="project-arrow" aria-hidden="true">↗</span></h2>
         <span>Петровский Путевой дворец</span>
       </a>
       <a class="project" href="#portfolio" data-gallery="anastasia" aria-label="Открыть портфолио: День рождения Анастасии в итальянском стиле">
         <img src="anastasia/1.jpeg" alt="День рождения Анастасии в итальянском стиле — загородный отель «Сенешаль»" loading="lazy" decoding="async">
-        <h3>День рождения Анастасии в итальянском стиле <span class="project-arrow" aria-hidden="true">↗</span></h3>
+        <h2>День рождения Анастасии в итальянском стиле <span class="project-arrow" aria-hidden="true">↗</span></h2>
         <span>Загородный отель «Сенешаль»</span>
       </a>
       <!-- 8 тестовых карточек: показываются по 4 по нажатию «Ещё» -->
       <a class="project is-empty" href="#portfolio" hidden aria-label="Тестовое портфолио 1 — скоро">
         <div class="project-image-fallback">Портфолио скоро появится</div>
         <span class="project-badge">тест</span>
-        <h3>Новый проект <span class="project-arrow" aria-hidden="true">↗</span></h3>
+        <h2>Новый проект <span class="project-arrow" aria-hidden="true">↗</span></h2>
         <span>Скоро</span>
       </a>
       <a class="project is-empty" href="#portfolio" hidden aria-label="Тестовое портфолио 2 — скоро">
         <div class="project-image-fallback">Портфолио скоро появится</div>
         <span class="project-badge">тест</span>
-        <h3>Новый проект <span class="project-arrow" aria-hidden="true">↗</span></h3>
+        <h2>Новый проект <span class="project-arrow" aria-hidden="true">↗</span></h2>
         <span>Скоро</span>
       </a>
       <a class="project is-empty" href="#portfolio" hidden aria-label="Тестовое портфолио 3 — скоро">
         <div class="project-image-fallback">Портфолио скоро появится</div>
         <span class="project-badge">тест</span>
-        <h3>Новый проект <span class="project-arrow" aria-hidden="true">↗</span></h3>
+        <h2>Новый проект <span class="project-arrow" aria-hidden="true">↗</span></h2>
         <span>Скоро</span>
       </a>
       <a class="project is-empty" href="#portfolio" hidden aria-label="Тестовое портфолио 4 — скоро">
         <div class="project-image-fallback">Портфолио скоро появится</div>
         <span class="project-badge">тест</span>
-        <h3>Новый проект <span class="project-arrow" aria-hidden="true">↗</span></h3>
+        <h2>Новый проект <span class="project-arrow" aria-hidden="true">↗</span></h2>
         <span>Скоро</span>
       </a>
       <a class="project is-empty" href="#portfolio" hidden aria-label="Тестовое портфолио 5 — скоро">
         <div class="project-image-fallback">Портфолио скоро появится</div>
         <span class="project-badge">тест</span>
-        <h3>Новый проект <span class="project-arrow" aria-hidden="true">↗</span></h3>
+        <h2>Новый проект <span class="project-arrow" aria-hidden="true">↗</span></h2>
         <span>Скоро</span>
       </a>
       <a class="project is-empty" href="#portfolio" hidden aria-label="Тестовое портфолио 6 — скоро">
         <div class="project-image-fallback">Портфолио скоро появится</div>
         <span class="project-badge">тест</span>
-        <h3>Новый проект <span class="project-arrow" aria-hidden="true">↗</span></h3>
+        <h2>Новый проект <span class="project-arrow" aria-hidden="true">↗</span></h2>
         <span>Скоро</span>
       </a>
       <a class="project is-empty" href="#portfolio" hidden aria-label="Тестовое портфолио 7 — скоро">
         <div class="project-image-fallback">Портфолио скоро появится</div>
         <span class="project-badge">тест</span>
-        <h3>Новый проект <span class="project-arrow" aria-hidden="true">↗</span></h3>
+        <h2>Новый проект <span class="project-arrow" aria-hidden="true">↗</span></h2>
         <span>Скоро</span>
       </a>
       <a class="project is-empty" href="#portfolio" hidden aria-label="Тестовое портфолио 8 — скоро">
         <div class="project-image-fallback">Портфолио скоро появится</div>
         <span class="project-badge">тест</span>
-        <h3>Новый проект <span class="project-arrow" aria-hidden="true">↗</span></h3>
+        <h2>Новый проект <span class="project-arrow" aria-hidden="true">↗</span></h2>
         <span>Скоро</span>
       </a>
     </div>
-<div class="more-row">
-      <button class="pill more-btn" type="button" id="moreBtn">Ещё <span aria-hidden="true">↓</span></button>
-</div>
+    <button class="pill more-btn" type="button" id="moreBtn">Ещё <span aria-hidden="true">↓</span></button>
 </section>
-<section class="section contact-section" id="contact">
-  <div class="wrap contact-layout">
+<section class="contact-layout" id="contact">
     <div class="contact-copy">
       <span class="eyebrow">Обратная связь</span>
     </div>
@@ -268,7 +238,6 @@ img{max-width:100%}
           </a>
         </div>
     </div>
-  </div>
 </section>
 </main>
 
